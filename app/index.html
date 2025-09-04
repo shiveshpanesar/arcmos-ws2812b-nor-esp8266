@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Text to Pixel Matrix</title>
+    <!-- Bootstrap CSS -->
+    <!--for esp32-->
+    <!-- <link href="/btcss" rel="stylesheet">
+    <link href="/maincss" rel="stylesheet"> -->
+    <!--for testing-->
+    <link href="bt.css" rel="stylesheet">
+    <link href="main.css" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Sending overlay -->
+    <div id="sendingOverlay"
+        style="position:fixed;inset:0;background:rgba(0,0,0,.6);color:#fff;display:none;align-items:center;justify-content:center;z-index:9999;flex-direction:column">
+        <div style="font-size:18px;margin-bottom:10px">Sending frames to ESP32…</div>
+        <div id="sendProgress" style="font-family:monospace">0 / 0</div>
+    </div>
+
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Left Section -->
+            <div class="col-md-3 col-12 left-panel">
+                <h5 class="mb-3">Input Options</h5>
+                <form id="inputForm">
+                    <div class="mb-2">
+                        <label class="form-label">Text</label>
+                        <input type="text" class="form-control" id="inputText"
+                            value="   Hello | こんにちは世界你 | ملعالم ननमया   ">
+                    </div>
+                    <div class="mb-2">
+                        <label class="form-label">Canvas Width</label>
+                        <input type="number" class="form-control" id="canvasWidth" value="24">
+                    </div>
+                    <div class="mb-2">
+                        <label class="form-label">Canvas Height</label>
+                        <input type="number" class="form-control" id="canvasHeight" value="12">
+                    </div>
+                    <div class="mb-2">
+                        <label class="form-label">Font Size</label>
+                        <input type="number" class="form-control" id="fontSize" value="13">
+                    </div>
+                    <div class="mb-2">
+                        <label class="form-label">Y Position</label>
+                        <input type="number" class="form-control" id="yPos" value="1">
+                    </div>
+                    <div class="mb-2">
+                        <label class="form-label">Font Color</label>
+                        <select class="form-select" id="fontColor"></select>
+                    </div>
+                    <div class="mb-2" id="bgColorDiv">
+                        <label class="form-label">Background Color</label>
+                        <select class="form-select" id="bgColor"></select>
+                    </div>
+
+                    <div class="mb-2">
+                        <label class="form-label">Pixel Size (Text)</label>
+                        <input type="number" class="form-control" id="textPixelSize" value="20" min="2">
+                    </div>
+                    <!-- <div class="mb-2">
+                        <label class="form-label">Time Delay (ms)</label>
+                        <input type="number" class="form-control" id="timeDelay" value="20">
+                    </div>
+                    <div class="mb-2">
+                        <label class="form-label">Brightness</label>
+                        <input type="number" class="form-control" id="brightness" value="5" step="1" min="0" max="100">
+                    </div> -->
+                    <div class="mb-2">
+                        <label class="form-label">Time Delay (ms)</label>
+                        <input type="range" class="form-range" id="timeDelay" value="20" min="10" max="60" step="1">
+                        <span id="timeDelayVal">20</span> ms
+                    </div>
+
+                    <div class="mb-2">
+                        <label class="form-label">Brightness</label>
+                        <input type="range" class="form-range" id="brightness" value="5" min="0" max="255" step="25.5">
+                        <span id="brightnessVal">5</span> %
+                    </div>
+
+                    <div class="mb-2">
+                        <label class="form-label">Pattern</label>
+                        <select class="form-select" id="pattern">
+                            <option value="Z">Z Pattern</option>
+                            <option value="S">S Pattern</option>
+                        </select>
+                    </div>
+                    <div class="mb-2 form-check">
+                        <input type="checkbox" class="form-check-input" id="enableEdit">
+                        <label class="form-check-label" for="enableEdit">Enable Pixel Edit</label>
+                    </div>
+                    <!-- <div class="mb-2">
+                        <label class="form-label">Pixel Edit Color</label>
+                        <input type="color" class="form-control form-control-color" id="editColor" value="#ff0000">
+                    </div> -->
+                    <div class="mb-2">
+                        <label class="form-label">Pixel Edit Color</label>
+                        <select id="editColor" class="form-select"></select>
+                    </div>
+
+                    <!-- <button type="button" class="btn btn-primary mt-3 w-100"
+                        onclick="generateOutput()">Generate</button> -->
+                    <!-- <button id="renderFramesButton" type="button" class="btn btn-success mt-2 w-100">
+                        render Frames
+                    </button> -->
+                    <button type="button" id="sendFramesButton" class="btn btn-success mt-2 w-100">Send Frames</button>
+
+
+                </form>
+            </div>
+
+            <!-- Right Section -->
+            <div class="col-md-9 col-12 right-panel">
+
+
+                <!-- Middle Section: Text Matrix -->
+                <div class="output-section">
+                    <h6>Text Matrix</h6>
+                    <div id="textMatrix" class="matrix-container"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="overlay">
+        <div id="overlayText"></div>
+        <div id="overlayProgressContainer"
+            style="width: 100%; height: 10px; background: #ddd; border-radius: 5px; overflow: hidden;">
+            <div id="overlayProgress" style="width: 0%; height: 100%; background: #4caf50;"></div>
+        </div>
+    </div>
+
+
+    <!-- Bootstrap JS -->
+    <!--for esp32-->
+    <!-- <script src="/btjs"></script>
+    <script src="/mainjs"></script> -->
+
+    <!--for testing-->
+    <script src="bt.js"></script>
+    <script src="matrix.js"></script>
+    <!-- <script type="module" src="js/main.js"></script> -->
+</body>
+
+</html>

@@ -1,0 +1,106 @@
+ body {
+     background: #f8f9fa;
+ }
+
+ .left-panel {
+     background: #fff;
+     padding: 1rem;
+     border-right: 1px solid #ddd;
+     height: 100vh;
+     overflow-y: auto;
+ }
+
+ .right-panel {
+     padding: 1rem;
+     height: 100vh;
+     display: flex;
+     flex-direction: column;
+ }
+
+ .output-section {
+     flex: 1;
+     border: 1px solid #ddd;
+     margin-bottom: 0.5rem;
+     overflow: auto;
+     background: #fff;
+     padding: 0.5rem;
+ }
+
+ .pixel {
+     border: 1px solid #eee;
+ }
+
+ .matrix-grid {
+     display: grid;
+     justify-content: start;
+     align-content: start;
+ }
+
+ .matrix-container {
+     display: grid;
+     grid-template-areas:
+         "corner collabels"
+         "rowlabels matrix";
+     grid-template-columns: auto 1fr;
+     grid-template-rows: auto 1fr;
+ }
+
+ .corner {
+     grid-area: corner;
+     background: #e9ecef;
+     font-size: 0.7rem;
+     text-align: center;
+     border: 1px solid #ddd;
+ }
+
+ .col-labels {
+     grid-area: collabels;
+     display: grid;
+     grid-auto-flow: column;
+     border-bottom: 1px solid #ddd;
+ }
+
+ .row-labels {
+     grid-area: rowlabels;
+     display: grid;
+     border-right: 1px solid #ddd;
+ }
+
+ .matrix {
+     grid-area: matrix;
+     overflow: auto;
+ }
+
+ @media (max-width: 768px) {
+     .left-panel {
+         height: auto;
+     }
+
+     .right-panel {
+         height: auto;
+     }
+ }
+
+ #overlay {
+     display: none;
+     position: fixed;
+     inset: 0;
+     background: rgba(0, 0, 0, 0.7);
+     justify-content: center;
+     align-items: center;
+     flex-direction: column;
+     z-index: 1000;
+ }
+
+ #overlayProgressContainer {
+     width: 80%;
+     background: #333;
+     height: 10px;
+     margin-top: 10px;
+ }
+
+ #overlayProgress {
+     width: 0%;
+     height: 100%;
+     background: #0f0;
+ }
